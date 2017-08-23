@@ -1,16 +1,34 @@
-## General guidelines 
-Any new method that is going to be integrated into the dreambed needs to comply with the general guidelines defined in the file ```src/manipulation_dreambed/MethodTypes.py``` for [General portfolio methods](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L10).
+## General guidelines
+Any new method that is going to be integrated into the dreambed needs to inherit from one or more of the following abstract class definitions:
 
-Also, every method will need to satisfy one or more of the following abstract class definitions, depending on its purpose:
+* [ArmPlanner](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L125)
+* [ArmController](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L146)
+* [GraspPlanner](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L170)
+* [GraspController](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L188)
 
-* [Arm planners](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L125)
-* [Arm controllers](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L146)
-* [Grasp planners](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L170)
-* [Grasp controllers](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L188)
+
+
+All the abstract classes follow the general guidelines [portfolio methods](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L10). Therefore, apart from their own methods, they need to implement the following ones:
+
+```python
+getName(self)
+getParameters(self, role, paramPrefix)
+getConditionals(self, role, paramPrefix)
+getForbiddenConfigurations(self, role, paramPrefix)
+initialize(self)
+allocateResources(self, roles=None)
+releaseResources(self, roles=None)
+destroy(self)
+getRoles(self)
+hasResourceConflict(self, activeRoles)
+supportsBatchProcessing(self, roleSequence)
+executeBatch(self, context, batchInput, parameters, getWorldStateFn)
+```
+
 
 ## Examples
 
-The [kmr_dream_portfolio] ROS package is representative of the guidelines discussed above. In the file ```src/kmr_dream_portfolio/kth/hfts_grasping.py```, we can find implementations of:
+The [kmr_dream_portfolio] ROS package can serve as a good example on how to integrate new methods into the dreambed. In the file ```src/kmr_dream_portfolio/kth/hfts_grasping.py```, we can find implementations of:
 
 * An ArmPlanner, called [BiRRTMotionPlanner](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/src/kmr_dream_portfolio/kth/hfts_grasping.py#L86)
 * A GrasPlanner, called [HFTSGraspPlanner](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/src/kmr_dream_portfolio/kth/hfts_grasping.py#L164)
