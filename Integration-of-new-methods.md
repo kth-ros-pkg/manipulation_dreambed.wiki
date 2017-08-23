@@ -8,7 +8,7 @@ Any new method that is going to be integrated into the dreambed needs to inherit
 
 
 
-All the abstract classes follow a general set of guidelines for portfolio methods by inheriting from the class [PortfolioMethod](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L10), that contains the following abstract methods:
+All the abstract classes presented above follow a general set of guidelines for portfolio methods, by inheriting from the class [PortfolioMethod](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L10), that contains the following abstract methods:
 
 ```python
 getName(self)
