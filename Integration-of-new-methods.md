@@ -1,7 +1,7 @@
-## Important
+# Important
 The dreambed doesn't run verification on the simulator, it's just assumed that the results from the portfolio methods are correct. Hence, before testing your methods on a real robot, be sure that they work as expected.
 
-## Programming guidelines
+# Programming guidelines
 Any new method that is going to be integrated into the dreambed needs to inherit from one or more of the following abstract class definitions:
 
 * [ArmPlanner](https://github.com/kth-ros-pkg/manipulation_dreambed/blob/master/src/manipulation_dreambed/MethodTypes.py#L125)
@@ -39,7 +39,7 @@ The [kmr_dream_portfolio] ROS package can serve as a good example on how to inte
 
 
 
-## Parameter files
+# Parameter files
 
 Any new portfolio of methods should provide the following files:
 
