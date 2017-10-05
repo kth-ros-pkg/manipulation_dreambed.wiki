@@ -1,6 +1,8 @@
 # Important
 The dreambed doesn't run verification on the simulator, it's just assumed that the results from the portfolio methods are correct. Hence, before testing your methods on a real robot, be sure that they work as expected.
 
+---
+
 # Programming guidelines
 Any new method that is going to be integrated into the dreambed needs to inherit from one or more of the following abstract class definitions:
 
@@ -37,7 +39,7 @@ The [kmr_dream_portfolio] ROS package can serve as a good example on how to inte
 * A GrasPlanner, called [HFTSGraspPlanner](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/src/kmr_dream_portfolio/kth/hfts_grasping.py#L164)
 * A combination of GraspPlanner, GraspController, ArmPlanner, and ArmController, called [IntegratedHFTSPlanner](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/src/kmr_dream_portfolio/kth/hfts_grasping.py#L235)
 
-
+---
 
 # Parameter files
 
@@ -90,6 +92,29 @@ objects:
 worldFrame: world
 ```
 
+### Tasks definition (YAML)
+The actions that will be executed by the portfolio methods need to be defined in this file. The format you should follow is:
+
+```yaml
+!Task
+actions:
+- !MoveArmAction
+  constraints: {}
+  goal: !GraspReference {graspActionName: grasp_example}
+  name: moveExample
+- !GraspAction
+  constraints: {}
+  name: grasp_example
+  objectName: example_model
+```
 
 
+
+### Example files
+
+A correct implementation of the above is contained in the [kmr_dream_portfolio] package:
+
+* [Portfolio methods signatures](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/data/kth_portfolio.yaml)
+* [Scene description](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/data/test_scene.yaml)
+* [Tasks definition](https://github.com/kth-ros-pkg/kmr_dream_portfolio/blob/master/data/test_task.yaml)
 
